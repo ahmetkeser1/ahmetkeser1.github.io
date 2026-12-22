@@ -2,6 +2,6 @@
 
 Adres: https://ahmetkeser1.github.io
 
-Yeni uygulama eklemek için `linkler.json` dosyasındaki `uygulamalar` listesinin en üstüne bir kayıt eklenir, ekran görseli `gorsel` klasörüne konur. En üstteki kayıt sayfada büyük görünür. `video` boş bırakılırsa "Videoyu izle" düğmesi çıkmaz.
+Yeni uygulama eklemek için `linkler.json` dosyasındaki `uygulamalar` listesinin en üstüne bir kayıt eklenir. Kapağın yazısız hâli (1080x1920) ve logo `gorsel` klasörüne konur; başlık yazısı sayfada `donem` ve `tur` alanlarından gelir. `video` doldurulursa kartta "Video" düğmesi çıkar.
 
-En üstteki uygulamanın iki yanındaki figürler `gorsel/usta-sol.png` ve `gorsel/usta-sag.png`, zemini `gorsel/zemin.jpg` dosyasıdır. Yeni videoda bunlar da o dönemin kapağından yenilenir.
+Sosyal medya ikonları Simple Icons kütüphanesindendir.

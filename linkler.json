@@ -3,51 +3,48 @@
   "kanallar": [
     {
       "ad": "YouTube",
-      "link": "https://www.youtube.com/@ahmetuidesign"
+      "link": "https://www.youtube.com/@ahmetuidesign",
+      "logo": "gorsel/youtube.svg"
     },
     {
       "ad": "Instagram",
-      "link": "https://www.instagram.com/ahmetuidesign/"
+      "link": "https://www.instagram.com/ahmetuidesign/",
+      "logo": "gorsel/instagram.svg"
     },
     {
       "ad": "TikTok",
-      "link": "https://www.tiktok.com/@ahmetuidesign"
+      "link": "https://www.tiktok.com/@ahmetuidesign",
+      "logo": "gorsel/tiktok.svg"
     }
   ],
   "uygulamalar": [
     {
       "ad": "Ekmek Parası",
+      "donem": "Antik Mısır'da",
+      "tur": "iş ilanı",
+      "kapak": "gorsel/ekmek-parasi-kapak.jpg",
       "logo": "gorsel/ekmek-parasi-logo.svg",
-      "konu": "Antik Mısır'da iş ilanı",
-      "gorsel": "gorsel/ekmek-parasi.jpg",
       "zemin": "#1E598A",
-      "yazi": "#FBF7EE",
-      "vurgu": "#F2BE52",
-      "vurguYazi": "#241F1C",
       "prototip": "https://www.figma.com/proto/lo9XtSbhvpHX6McWeMDPLc?page-id=96%3A2&node-id=122-639&starting-point-node-id=122%3A639&scaling=scale-down&hide-ui=1",
       "video": ""
     },
     {
       "ad": "Ada Tut",
+      "donem": "Antik Roma'da",
+      "tur": "ev kiralama",
+      "kapak": "gorsel/ada-tut-kapak.jpg",
       "logo": "gorsel/ada-tut-logo.svg",
-      "konu": "Antik Roma'da ev kiralama",
-      "gorsel": "gorsel/ada-tut.jpg",
-      "zemin": "#A82A28",
-      "yazi": "#FFF8EC",
-      "vurgu": "#FFF8EC",
-      "vurguYazi": "#7A1B1A",
+      "zemin": "#A3231E",
       "prototip": "https://www.figma.com/proto/lo9XtSbhvpHX6McWeMDPLc?page-id=75%3A2&node-id=76-2&starting-point-node-id=76%3A2&scaling=scale-down&hide-ui=1",
       "video": ""
     },
     {
       "ad": "Sofra",
+      "donem": "Osmanlı'da",
+      "tur": "yemek siparişi",
+      "kapak": "gorsel/sofra-kapak.jpg",
       "logo": "gorsel/sofra-logo.svg",
-      "konu": "Osmanlı'da yemek siparişi",
-      "gorsel": "gorsel/sofra.jpg",
-      "zemin": "#F0DDB4",
-      "yazi": "#2A2118",
-      "vurgu": "#1F4FA3",
-      "vurguYazi": "#FFFFFF",
+      "zemin": "#185542",
       "prototip": "https://www.figma.com/proto/lo9XtSbhvpHX6McWeMDPLc?page-id=0%3A1&node-id=47-146&starting-point-node-id=47%3A146&scaling=scale-down&hide-ui=1",
       "video": ""
     }

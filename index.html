@@ -3,87 +3,81 @@
 <head>
 <meta charset="utf-8">
 <title>Ahmet Keser, Tarihte Uygulama</title>
-<meta name="claude:search" content="Tarihte Uygulama serisindeki uygulama tasarımlarının link sayfası. Her uygulamanın ekranı büyük bir renk bandında durur ve düğmesi Figma prototipini açar. Telefona göre tasarlanmış portfolyo ve profil linki sayfası.">
 <meta name="description" content="Bugünün uygulamalarını başka dönemlere göre yeniden tasarlıyorum. Prototipleri buradan deneyebilirsin.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Ahmet Keser, dijital ürün tasarımcısı">
 <meta property="og:description" content="Bugünün uygulamalarını başka dönemlere göre yeniden tasarlıyorum.">
-<meta name="theme-color" content="#1E598A">
+<meta property="og:image" content="https://ahmetkeser1.github.io/gorsel/ekmek-parasi-kapak.jpg">
+<meta name="theme-color" content="#F4EFE4">
 <link rel="icon" href="gorsel/ekmek-parasi-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0;margin:0}
 html{color-scheme:light}
-body{font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;background:#1E598A;color:#FBF7EE;overflow-x:clip}
-a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{font:16px/1.5 "Open Sans",system-ui,sans-serif;background:#F4EFE4;color:#241F1C;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #241F1C;outline-offset:4px}
+:root{--k:max(280px,min(86vw,calc((100svh - 176px)*.5625),440px));--b:16px}
+
+header{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1440px;margin:auto}
+header strong{display:block;font-size:18px;line-height:24px;font-weight:700}
+header span{display:block;font-size:15px;line-height:24px;color:#5F5042}
+.ok{display:none;gap:8px}
+.ok button{width:48px;height:48px;border:0;border-radius:24px;background:#241F1C;color:#FBF7EE;display:grid;place-items:center;cursor:pointer;transition:opacity .16s}
+.ok button:disabled{opacity:.3;cursor:default}
+
+#serit{display:flex;justify-content:safe center;gap:var(--b);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 32px;scroll-padding-inline:24px;scrollbar-width:none;list-style:none;max-width:1440px;margin:auto}
+#serit::-webkit-scrollbar{display:none}
+.kart{flex:none;width:var(--k);scroll-snap-align:start;border-radius:32px;overflow:hidden;background:var(--z);color:#FBF7EE;box-shadow:0 8px 24px rgba(36,31,28,.18)}
+.kp{display:block;position:relative;aspect-ratio:9/16;container-type:inline-size;margin-top:-9%;margin-bottom:-13%}
+.kp img{width:100%;height:100%;display:block;object-fit:cover}
+.kp h2{position:absolute;left:0;right:0;top:12%;text-align:center;font:800 13.2cqw/12.6cqw "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+.kp b{display:block;color:#F2BE52;font-weight:800}
+.al{position:relative;background:var(--z);padding:16px;display:flex;align-items:center;gap:8px;container-type:inline-size}
+.al>img{width:40px;height:40px;flex:none;margin-right:4px}
+.al strong{flex:1;font-size:15px;line-height:24px;font-weight:700;white-space:nowrap}
+.al .dg{display:flex;flex:none;gap:8px}
+@container (max-width:290px){.al>img{display:none}}
+.al a{min-height:48px;padding:0 16px;border-radius:24px;background:#F2BE52;color:#241F1C;font-weight:700;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap;justify-content:center;transition:transform .16s ease-out}
+.al a.vd{background:none;color:#FBF7EE;box-shadow:inset 0 0 0 2px #FBF7EE}
+.al a:active{transform:scale(.97)}
+
+footer{background:#241F1C;color:#FBF7EE}
+.fi{max-width:1440px;margin:auto;padding:48px 24px 56px}
+footer h2{font:800 36px/40px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+footer p{margin-top:8px;max-width:34em}
+#posta{display:flex;flex-direction:column;margin-top:24px;padding:16px 24px;border-radius:32px;background:#F2BE52;color:#241F1C;max-width:440px}
+#posta[hidden]{display:none}
+#posta b{font-size:18px;line-height:24px}#posta span{line-height:24px;overflow-wrap:anywhere}
+#kanal{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#kanal a{min-height:56px;padding:0 20px 0 16px;border-radius:28px;background:#FBF7EE;color:#241F1C;font-weight:600;display:inline-flex;align-items:center;gap:12px}
+#kanal img{width:24px;height:24px}
+@media(min-width:800px){.ok{display:flex}#serit{--b:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-header{max-width:1120px;margin:auto;padding:32px 24px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
-header strong{font-size:24px;line-height:32px;font-weight:700}
-header span{opacity:.86}
-</style>
-<header><strong>Ahmet Keser</strong><span>Dijital ürün tasarımcısı</span></header>
-<main id="liste">
-<style>
-.is{background:var(--z);color:var(--y);position:relative;overflow:hidden}
-.ic{max-width:1120px;margin:auto;padding:56px 24px 0;position:relative}
-.is h2{font-size:clamp(48px,13vw,88px);line-height:1;font-weight:800;letter-spacing:-.04em}
-.lg{display:block;width:72px;height:72px;margin-bottom:16px}
-.is p{font-size:20px;line-height:28px;margin-top:8px}
-.dg{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
-.dg a{min-height:56px;padding:0 32px;border-radius:28px;display:inline-flex;align-items:center;font-size:18px;font-weight:600;text-decoration:none;transition:transform .16s ease-out}
-.dg a:active{transform:scale(.97)}
-.pr{background:var(--v);color:var(--vy)}
-.vd{border:2px solid currentColor}
-.tl{display:block;width:min(72%,320px);margin:40px auto 0;height:clamp(360px,96vw,440px);border-radius:48px 48px 0 0;padding:10px 10px 0;background:#0a0a0a;box-shadow:0 0 0 2px #8d8a84,0 24px 56px rgba(0,0,0,.3);overflow:hidden}
-.tl img{display:block;width:100%;height:auto;border-radius:38px 38px 0 0}
-.ilk .ic{padding-top:40px}
-.ilk .tl{height:auto;width:min(56%,300px);border-radius:40px;padding:8px}
-.ilk .tl img{border-radius:32px}
-.shn{position:relative;margin:0 -24px}
-.shn .us{position:absolute;bottom:0;height:auto}
-.sol{left:0;width:24.5%;max-width:131px}.sag{right:0;width:29%;max-width:155px}
-.zm{height:72px;background:url(gorsel/zemin.jpg) 50% 0/auto 228px repeat-x;position:relative}
-@media(min-width:800px){
- .ic{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding-top:72px}
- .tl{margin-top:0}
- .shn{margin:0;width:536px;justify-self:end}
-}
-</style>
-</main>
-<style>
-footer{background:#241F1C;color:#FBF7EE}
-footer div{max-width:1120px;margin:auto;padding:64px 24px 72px}
-footer h2{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.03em}
-footer p{margin-top:12px;max-width:34em}
-#posta{display:block;width:100%;max-width:480px;margin-top:32px;padding:16px 24px;border-radius:32px;background:#F2BE52;color:#241F1C;text-decoration:none;transition:transform .16s ease-out}
-#posta:active{transform:scale(.98)}#posta b{display:block;font-size:24px;line-height:32px;font-weight:700}#posta span{display:block;font-size:17px;line-height:24px;overflow-wrap:anywhere}
-#posta[hidden]{display:none}
-#kanal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
-#kanal a{min-height:64px;padding:0 24px;border-radius:32px;background:#FBF7EE;color:#241F1C;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:600;text-decoration:none;transition:transform .16s ease-out}
-#kanal a:active{transform:scale(.98)}#kanal svg{flex:none}
-</style>
-<footer><div><h2>Birlikte çalışalım</h2><p>Birlikte çalışmak istersen ya da markan için bir iş birliği düşünüyorsan bana yazabilirsin.</p><a id="posta" hidden><b>İş birliği için yaz</b><span></span></a><nav id="kanal" aria-label="Kanallarım"></nav></div></footer>
+<header><div><strong>Ahmet Keser</strong><span>Dijital ürün tasarımcısı</span></div><div class="ok"><button id="geri" aria-label="Önceki uygulama"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6L5 12L11 18"/></svg></button><button id="ileri" aria-label="Sonraki uygulama"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19M13 6L19 12L13 18"/></svg></button></div></header>
+<main><ul id="serit" tabindex="0" aria-label="Uygulamalar"></ul></main>
+<footer><div class="fi"><h2>Birlikte çalışalım</h2><p>Birlikte çalışmak istersen ya da markan için bir iş birliği düşünüyorsan bana yazabilirsin.</p><a id="posta" hidden><b>İş birliği için yaz</b><span></span></a><nav id="kanal" aria-label="Kanallarım"></nav></div></footer>
 <script>
 {
-  const kac = m => String(m).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-  const link = u => /^https:\/\//.test(u || "") ? kac(u) : "";
-  const kart = (u, i) => {
-    const telefon = `<span class="tl"><img src="${kac(u.gorsel)}" alt="${kac(u.ad)} uygulamasının ana ekranı" width="780" height="1688"></span>`;
-    const sahne = i ? telefon : `<div class="shn">${telefon}<img class="us sol" src="gorsel/usta-sol.png" alt=""><img class="us sag" src="gorsel/usta-sag.png" alt=""></div>`;
-    return `<section class="is${i ? "" : " ilk"}" style="--z:${kac(u.zemin)};--y:${kac(u.yazi)};--v:${kac(u.vurgu)};--vy:${kac(u.vurguYazi)}"><div class="ic"><div>${u.logo ? `<img class="lg" src="${kac(u.logo)}" alt="" width="72" height="72">` : ""}<h2>${kac(u.ad)}</h2><p>${kac(u.konu)}</p><div class="dg">${link(u.prototip) ? `<a class="pr" href="${link(u.prototip)}" target="_blank" rel="noopener">Prototipi dene</a>` : ""}${link(u.video) ? `<a class="vd" href="${link(u.video)}" target="_blank" rel="noopener">Videoyu izle</a>` : ""}</div></div>${sahne}</div>${i ? "" : '<div class="zm"></div>'}</section>`;
-  };
+  const al = i => document.getElementById(i), kac = m => String(m).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const link = u => /^https:\/\//.test(u || "") ? kac(u) : "", dis = 'target="_blank" rel="noopener"';
+  const serit = al("serit");
+  const kart = (u, i) => `<li class="kart" style="--z:${kac(u.zemin)}"><a class="kp" href="${link(u.prototip)}" ${dis} aria-label="${kac(u.ad)} prototipini aç"><img src="${kac(u.kapak)}" alt="" width="1080" height="1920"${i > 1 ? ' loading="lazy"' : ""}><h2><b>${kac(u.donem)}</b>${kac(u.tur)}</h2></a><div class="al"><img src="${kac(u.logo)}" alt=""><strong>${kac(u.ad)}</strong><div class="dg">${link(u.video) ? `<a class="vd" href="${link(u.video)}" ${dis}>Video</a>` : ""}<a href="${link(u.prototip)}" ${dis}>Prototipi dene</a></div></div></li>`;
+  const kaydir = y => { const k = serit.querySelector(".kart"); if (k) serit.scrollBy({ left: y * (k.offsetWidth + 24), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+  const durum = () => { al("geri").disabled = serit.scrollLeft < 8; const tasar = serit.scrollWidth > serit.clientWidth + 8; al("geri").parentNode.style.visibility = tasar ? "" : "hidden"; al("ileri").disabled = serit.scrollLeft + serit.clientWidth > serit.scrollWidth - 8; };
+  al("geri").onclick = () => kaydir(-1); al("ileri").onclick = () => kaydir(1);
+  serit.addEventListener("scroll", durum, { passive: true }); addEventListener("resize", durum);
+  serit.addEventListener("keydown", e => { if (e.target === serit && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); kaydir(e.key === "ArrowRight" ? 1 : -1); } });
   fetch("linkler.json").then(r => r.json()).then(d => {
-    document.getElementById("liste").insertAdjacentHTML("beforeend", d.uygulamalar.map(kart).join(""));
-    if (/^[^\s@]+@[^\s@]+$/.test(d.eposta || "")) { const p = document.getElementById("posta"); p.href = "mailto:" + d.eposta + "?subject=" + encodeURIComponent("İş birliği"); p.lastChild.textContent = d.eposta; p.hidden = false; }
-    document.getElementById("kanal").innerHTML = d.kanallar.filter(k => link(k.link)).map(k => `<a href="${link(k.link)}" target="_blank" rel="noopener">${kac(k.ad)}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18"/></svg></a>`).join("");
-  })
-    .catch(() => document.getElementById("liste").insertAdjacentHTML("beforeend", '<p style="padding:48px 24px">Liste yüklenemedi. Sayfayı yenileyip tekrar dene.</p>'));
+    serit.innerHTML = d.uygulamalar.map(kart).join("");
+    if (/^[^\s@]+@[^\s@]+$/.test(d.eposta || "")) { const p = al("posta"); p.href = "mailto:" + d.eposta + "?subject=" + encodeURIComponent("İş birliği"); p.lastChild.textContent = d.eposta; p.hidden = false; }
+    al("kanal").innerHTML = d.kanallar.filter(k => link(k.link)).map(k => `<a href="${link(k.link)}" ${dis}><img src="${kac(k.logo)}" alt="">${kac(k.ad)}</a>`).join("");
+    durum();
+  }).catch(() => { serit.innerHTML = "<li>Liste yüklenemedi. Sayfayı yenileyip tekrar dene.</li>"; });
 }
 </script>
 </body>
