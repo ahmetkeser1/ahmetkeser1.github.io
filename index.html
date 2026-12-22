@@ -60,11 +60,14 @@ footer{background:#241F1C;color:#FBF7EE}
 footer div{max-width:1120px;margin:auto;padding:64px 24px 72px}
 footer h2{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.03em}
 footer p{margin-top:12px;max-width:34em}
-#kanal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px}
+#posta{display:block;width:100%;max-width:480px;margin-top:32px;padding:16px 24px;border-radius:32px;background:#F2BE52;color:#241F1C;text-decoration:none;transition:transform .16s ease-out}
+#posta:active{transform:scale(.98)}#posta b{display:block;font-size:24px;line-height:32px;font-weight:700}#posta span{display:block;font-size:17px;line-height:24px;overflow-wrap:anywhere}
+#posta[hidden]{display:none}
+#kanal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
 #kanal a{min-height:64px;padding:0 24px;border-radius:32px;background:#FBF7EE;color:#241F1C;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:600;text-decoration:none;transition:transform .16s ease-out}
 #kanal a:active{transform:scale(.98)}#kanal svg{flex:none}
 </style>
-<footer><div><h2>Birlikte çalışalım</h2><p>Markan ya da ürünün için uygulama tasarımı yapabilirim. Bana sosyal medya hesaplarımdan mesaj gönderebilirsin.</p><nav id="kanal" aria-label="Kanallarım"></nav></div></footer>
+<footer><div><h2>Birlikte çalışalım</h2><p>Birlikte çalışmak istersen ya da markan için bir iş birliği düşünüyorsan bana yazabilirsin.</p><a id="posta" hidden><b>İş birliği için yaz</b><span></span></a><nav id="kanal" aria-label="Kanallarım"></nav></div></footer>
 <script>
 {
   const kac = m => String(m).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -76,6 +79,7 @@ footer p{margin-top:12px;max-width:34em}
   };
   fetch("linkler.json").then(r => r.json()).then(d => {
     document.getElementById("liste").insertAdjacentHTML("beforeend", d.uygulamalar.map(kart).join(""));
+    if (/^[^\s@]+@[^\s@]+$/.test(d.eposta || "")) { const p = document.getElementById("posta"); p.href = "mailto:" + d.eposta + "?subject=" + encodeURIComponent("İş birliği"); p.lastChild.textContent = d.eposta; p.hidden = false; }
     document.getElementById("kanal").innerHTML = d.kanallar.filter(k => link(k.link)).map(k => `<a href="${link(k.link)}" target="_blank" rel="noopener">${kac(k.ad)}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18"/></svg></a>`).join("");
   })
     .catch(() => document.getElementById("liste").insertAdjacentHTML("beforeend", '<p style="padding:48px 24px">Liste yüklenemedi. Sayfayı yenileyip tekrar dene.</p>'));
