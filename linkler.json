@@ -17,6 +17,7 @@
   "uygulamalar": [
     {
       "ad": "Ekmek Parası",
+      "logo": "gorsel/ekmek-parasi-logo.svg",
       "konu": "Antik Mısır'da iş ilanı",
       "gorsel": "gorsel/ekmek-parasi.jpg",
       "zemin": "#1E598A",
@@ -28,6 +29,7 @@
     },
     {
       "ad": "Ada Tut",
+      "logo": "gorsel/ada-tut-logo.svg",
       "konu": "Antik Roma'da ev kiralama",
       "gorsel": "gorsel/ada-tut.jpg",
       "zemin": "#A82A28",
@@ -39,6 +41,7 @@
     },
     {
       "ad": "Sofra",
+      "logo": "gorsel/sofra-logo.svg",
       "konu": "Osmanlı'da yemek siparişi",
       "gorsel": "gorsel/sofra.jpg",
       "zemin": "#F0DDB4",
