@@ -32,7 +32,7 @@ header span{display:block;font-size:15px;line-height:24px;color:#5F5042}
 .kart{flex:none;width:var(--k);scroll-snap-align:start;border-radius:32px;overflow:hidden;background:var(--z);color:#FBF7EE;box-shadow:0 8px 24px rgba(36,31,28,.18)}
 .kp{display:block;position:relative;aspect-ratio:9/16;container-type:inline-size;margin-top:-9%;margin-bottom:-13%}
 .kp img{width:100%;height:100%;display:block;object-fit:cover}
-.kp h2{position:absolute;left:0;right:0;top:12%;text-align:center;font:400 15cqw/15.2cqw Anton,"Arial Narrow",sans-serif}
+.kp h2{position:absolute;left:0;right:0;top:12%;text-align:center;font:400 calc(var(--y,15)*1cqw)/1.0133 Anton,"Arial Narrow",sans-serif}
 .kp b{display:block;color:#F2BE52;font-weight:400}
 .al{position:relative;background:var(--z);padding:16px;display:flex;align-items:center;gap:8px;container-type:inline-size}
 .al>img{width:40px;height:40px;flex:none;margin-right:4px}
@@ -66,7 +66,7 @@ footer p{margin-top:8px;max-width:34em}
   const al = i => document.getElementById(i), kac = m => String(m).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const link = u => /^https:\/\//.test(u || "") ? kac(u) : "", dis = 'target="_blank" rel="noopener"';
   const serit = al("serit");
-  const kart = (u, i) => `<li class="kart" style="--z:${kac(u.zemin)}"><a class="kp" href="${link(u.prototip)}" ${dis} aria-label="${kac(u.ad)} prototipini aç"><img src="${kac(u.kapak)}" alt="" width="1080" height="1920"${i > 1 ? ' loading="lazy"' : ""}><h2><b>${kac(u.donem)}</b>${kac(u.tur)}</h2></a><div class="al"><img src="${kac(u.logo)}" alt=""><strong>${kac(u.ad)}</strong><div class="dg">${link(u.video) ? `<a class="vd" href="${link(u.video)}" ${dis}>Video</a>` : ""}<a href="${link(u.prototip)}" ${dis}>Prototipi dene</a></div></div></li>`;
+  const kart = (u, i) => `<li class="kart" style="--z:${kac(u.zemin)}${+u.yazi ? `;--y:${+u.yazi}` : ""}"><a class="kp" href="${link(u.prototip)}" ${dis} aria-label="${kac(u.ad)} prototipini aç"><img src="${kac(u.kapak)}" alt="" width="1080" height="1920"${i > 1 ? ' loading="lazy"' : ""}><h2><b>${kac(u.donem)}</b>${kac(u.tur)}</h2></a><div class="al"><img src="${kac(u.logo)}" alt=""><strong>${kac(u.ad)}</strong><div class="dg">${link(u.video) ? `<a class="vd" href="${link(u.video)}" ${dis}>Video</a>` : ""}<a href="${link(u.prototip)}" ${dis}>Prototipi dene</a></div></div></li>`;
   const kaydir = y => { const k = serit.querySelector(".kart"); if (k) serit.scrollBy({ left: y * (k.offsetWidth + 24), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
   const durum = () => { al("geri").disabled = serit.scrollLeft < 8; const tasar = serit.scrollWidth > serit.clientWidth + 8; al("geri").parentNode.style.visibility = tasar ? "" : "hidden"; al("ileri").disabled = serit.scrollLeft + serit.clientWidth > serit.scrollWidth - 8; };
   al("geri").onclick = () => kaydir(-1); al("ileri").onclick = () => kaydir(1);

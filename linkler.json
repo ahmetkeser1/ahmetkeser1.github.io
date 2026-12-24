@@ -19,6 +19,17 @@
   ],
   "uygulamalar": [
     {
+      "ad": "Aslan Payı",
+      "donem": "Korsan gemisinde",
+      "tur": "ganimet",
+      "yazi": 12.5,
+      "kapak": "gorsel/aslan-payi-kapak.jpg",
+      "logo": "gorsel/aslan-payi-logo.svg",
+      "zemin": "#4C1C37",
+      "prototip": "https://www.figma.com/proto/lo9XtSbhvpHX6McWeMDPLc?page-id=160%3A2&node-id=166-309&starting-point-node-id=166%3A309&scaling=scale-down&hide-ui=1",
+      "video": ""
+    },
+    {
       "ad": "Ekmek Parası",
       "donem": "Antik Mısır'da",
       "tur": "iş ilanı",
